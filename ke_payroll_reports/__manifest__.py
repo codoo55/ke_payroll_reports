@@ -12,7 +12,7 @@
        This module enables you to generate financial reports for payslip batches. The deductions are input as Salary Rules in Odoo Payroll, which you use in your Salary Structure. Since a Batch Payslip already has the structure and rules applied to your payslips, the system will try to find NSSF, NHIF, HELB etc from your salary rules.
     """,
 
-    'author': "SIMI Technologies",
+    'author': "Jessy Ledama",
     'website': "http://simitechnologies.co.ke",
 
     'category': 'Payroll',
