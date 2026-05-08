@@ -18,10 +18,25 @@
                 <field name="bank_branch"/>
 
                 <field name="disability"/>
+                <field name="disability_cert" invisible="not disability"/>
                 <field name="resident"/>
                 <field name="emp_type"/>
+                <field name="global_income"/>
+
                 <field name="helb"/>
-                <field name="helb_rate" attrs="{'invisible': [('helb', '=', False)]}"/>
+                <field name="helb_rate" invisible="not helb"/>
+
+                <field name="pension"/>
+                <field name="pen_contrib" invisible="not pension"/>
+
+                <field name="wage"/>
+
+                <field name="house"/>
+                <field name="house_type" invisible="not house"/>
+                <field name="rent" invisible="not house"/>
+                <field name="rent_recovered" invisible="not house"/>
+
+                <field name="car"/>
             </xpath>
         </field>
     </record>

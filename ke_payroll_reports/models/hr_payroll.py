@@ -624,8 +624,8 @@ class HrPayrollFinancialReports(models.Model):
             details_disabled = []
             details_cars = []
             for slip in rec.slip_ids:
-                if slip.contract_id.car and slip.contract_id.cars:
-                    for car in slip.contract_id.cars:
+                if slip.employee_id.car and slip.employee_id.cars:
+                    for car in slip.employee_id.cars:
                         data_cars = [
                             slip.employee_id.kra_pin,  # A
                             slip.employee_id.disability
@@ -663,7 +663,7 @@ class HrPayrollFinancialReports(models.Model):
                         or 'Non-Resident',  # C
                         slip.employee_id.emp_type in ['primary']
                         and 'Primary Employee' or 'Secondary Employee',  # D
-                        slip.contract_id.wage or 0.0,  # E
+                        slip.employee_id.wage or 0.0,  # E
                         slip.line_ids.search(
                             [('salary_rule_id.code', '=',
                               'HA'), # house allowance
@@ -728,43 +728,43 @@ class HrPayrollFinancialReports(models.Model):
                             limit=1).total or 0.0,
                         # O sum of other benefits (water,elec,telephone..etc)
                         None,  # P Total non cash pay -computed by P10 Form
-                        (not slip.contract_id.house
+                        (not slip.employee_id.house
                          and str(slip.employee_id.global_income))
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'director'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'director'
                             and str(slip.employee_id.global_income)) or None,
                         # Q Global income (non full time service director)
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type == 'own'
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type == 'own'
                          and "Employer's Owned House")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'rented'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'rented'
                             and "Employer's Rented House")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'agric'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'agric'
                             and "Agriculture Farm")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'director'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'director'
                             and "House to Non full time service Director")
-                        or (not slip.contract_id.house
+                        or (not slip.employee_id.house
                             and "Benefit not given"),  # R
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type not in ['director']
-                         and slip.contract_id.rent)
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type in ['director']
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type not in ['director']
+                         and slip.employee_id.rent)
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type in ['director']
                             and '0.0') or
                         # S Rent of House or Its market Value
-                        (not slip.contract_id.house and None),
+                        (not slip.employee_id.house and None),
                         None,  # T Computed Rent of house(15% of GrossPay)
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type not in ['director']
-                         and slip.contract_id.rent_recovered)
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type in ['director']
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type not in ['director']
+                         and slip.employee_id.rent_recovered)
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type in ['director']
                             and '0.0') or
                         # U Rent Recovered from Employee
-                        (not slip.contract_id.house and None),
+                        (not slip.employee_id.house and None),
                         None,  # V Net value of Housing
                         None,  # W  Total Gross Pay
                         None,  # X  30% of Cash Pay - (Pension Contributions)
@@ -831,7 +831,7 @@ class HrPayrollFinancialReports(models.Model):
                         and 'Primary Employee' or 'Secondary Employee',  # D
                         slip.employee_id.
                         disability_cert,  # E Excemption Cert Number
-                        slip.contract_id.wage or 0.0,  # F Basic Salary
+                        slip.employee_id.wage or 0.0,  # F Basic Salary
                         slip.line_ids.search(
                             [('salary_rule_id.code', '=',
                               'HA'), # House Allowance
@@ -896,42 +896,42 @@ class HrPayrollFinancialReports(models.Model):
                         # P sum of Other Benefits(elec,water,telephone,..etc)
                         None,  # Q Total Non Cash Pay
 
-                        (not slip.contract_id.house
+                        (not slip.employee_id.house
                          and str(slip.employee_id.global_income))
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'director'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'director'
                             and str(slip.employee_id.global_income)) or None,
                         # R Global income (non full time service director)
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type == 'own'
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type == 'own'
                          and "Employer's Owned House")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'rented'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'rented'
                             and "Employer's Rented House")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'agric'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'agric'
                             and "Agriculture Farm")
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type == 'director'
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type == 'director'
                             and "House to Non full time service Director")
-                        or (not slip.contract_id.house
+                        or (not slip.employee_id.house
                             and "Benefit not given"),  # S
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type not in ['director']
-                         and slip.contract_id.rent)
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type in ['director']
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type not in ['director']
+                         and slip.employee_id.rent)
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type in ['director']
                             and '0.0') or
                         # T Rent of House or Its market Value
-                        (not slip.contract_id.house and None),
+                        (not slip.employee_id.house and None),
                         None,  # U Computed Rent of House
-                        (slip.contract_id.house
-                         and slip.contract_id.house_type not in ['director']
-                         and slip.contract_id.rent_recovered)
-                        or (slip.contract_id.house
-                            and slip.contract_id.house_type in ['director']
+                        (slip.employee_id.house
+                         and slip.employee_id.house_type not in ['director']
+                         and slip.employee_id.rent_recovered)
+                        or (slip.employee_id.house
+                            and slip.employee_id.house_type in ['director']
                             and '0.0')
-                        or (not slip.contract_id.house and None),  # V
+                        or (not slip.employee_id.house and None),  # V
                         None,  # W Net value of Housing
                         None,  # X  Total Gross Pay
                         None,  # Y  30% of Cash Pay - (Pension Contributions)
